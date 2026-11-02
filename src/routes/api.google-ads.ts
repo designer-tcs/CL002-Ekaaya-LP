@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { enquiryFromGoogleAds } from "@/lib/google-ads-lead";
+import { postEnquiry, prepareLead } from "@/lib/simply-admission";
 
 // Google Ads lead form webhook.
 // POST https://<your-host>/api/google-ads
-// Google sends the key you entered in Ads as `google_key`. Only that key is accepted.
+// Google sends the key you entered in Ads as `google_key`. A matching lead is sent to Simply Admission.
 
 const WEBHOOK_KEY = "4plfdTfMEOw8DEbcdJoXriK/hPz3er3I2hjmNIWZJ/0=";
 
@@ -43,21 +45,32 @@ export const Route = createFileRoute("/api/google-ads")({
           console.log("[google-ads lead] rejected: missing or wrong google_key");
           return Response.json({ ok: false }, { status: 401 });
         }
-        console.log(
-          "[google-ads lead]\n" +
-            JSON.stringify(
-              {
-                receivedAt: new Date().toISOString(),
-                method: request.method,
-                url: request.url,
-                contentType: request.headers.get("content-type"),
-                userAgent: request.headers.get("user-agent"),
-                payload,
-              },
-              null,
-              2,
-            ),
-        );
+        const received = {
+          receivedAt: new Date().toISOString(),
+          method: request.method,
+          url: request.url,
+          contentType: request.headers.get("content-type"),
+          userAgent: request.headers.get("user-agent"),
+          payload,
+        };
+        console.log("[google-ads lead]\n" + JSON.stringify(received, null, 2));
+
+        const mapped = enquiryFromGoogleAds(payload);
+        if (!mapped.ok) {
+          console.error("[google-ads lead] not sent", mapped.error);
+          return Response.json({ ok: false });
+        }
+        const prepared = prepareLead(mapped.enquiry);
+        if (!prepared.ok) {
+          console.error("[google-ads lead] not sent", prepared.error);
+          return Response.json({ ok: false });
+        }
+        const result = await postEnquiry(prepared.body, process.env["SIMPLY_ADMISSION_API_KEY"] ?? "");
+        if (!result.ok) {
+          console.error("[google-ads lead] crm failed", result.error);
+          return Response.json({ ok: false }, { status: 500 });
+        }
+        console.log("[google-ads lead] sent", prepared.name, prepared.grade);
         return Response.json({ ok: true });
       },
       GET: async () => Response.json({ ok: true, endpoint: "/api/google-ads" }),
