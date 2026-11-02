@@ -74,6 +74,25 @@ describe("enquiryFromGoogleAds", () => {
     expect(mapped.ok && mapped.enquiry.name).toBe("Asha Patel");
   });
 
+  it("keeps a non-Indian country code on the CRM phone", () => {
+    const mapped = enquiryFromGoogleAds({
+      gcl_id: "click-uae",
+      user_column_data: [
+        { column_id: "FULL_NAME", string_value: "Asha Patel" },
+        { column_id: "EMAIL", string_value: "asha@example.com" },
+        { column_id: "PHONE_NUMBER", string_value: "+971 50 123 4567" },
+        { column_id: "which_class_do_you_need_admission_for?", string_value: "Grade 2" },
+      ],
+    });
+    expect(mapped.ok).toBe(true);
+    if (!mapped.ok) return;
+    const prepared = prepareLead(mapped.enquiry);
+    expect(prepared.ok).toBe(true);
+    if (!prepared.ok) return;
+    expect(prepared.body["mobileNo"]).toBe("+971501234567");
+    expect(prepared.body["className"]).toBe("Grade 2");
+  });
+
   it("rejects a lead that has no class answer", () => {
     const mapped = enquiryFromGoogleAds({
       user_column_data: [

@@ -116,6 +116,7 @@ export function enquiryFromGoogleAds(payload: unknown): { ok: true; enquiry: Enq
       sourceName: "Quick Enquiry",
       sectionName: "Google Ads",
       formName: "Google Ads Lead Form",
+      internationalPhone: true,
       note,
       utm: {
         utm_source: "google",

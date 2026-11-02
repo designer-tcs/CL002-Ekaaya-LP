@@ -100,6 +100,8 @@ export type EnquiryInput = {
   formName?: string;
   note?: string;
   utm?: Record<string, string>;
+  /** Google Ads lead forms include a country code. The website forms stay on a 10-digit Indian mobile. */
+  internationalPhone?: boolean;
 };
 
 export type PreparedLead = {
@@ -117,6 +119,17 @@ export function normalizeMobile(input: string): string | null {
   if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
   if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
   return null;
+}
+
+/** Keeps a non-Indian country code. Indian numbers still become the 10-digit mobile the CRM already stores. */
+export function normalizeInternationalPhone(input: string): string | null {
+  let digits = input.replace(/\D/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.length === 10) return digits;
+  if (digits.length === 11 && digits.startsWith("0")) return digits.slice(1);
+  if (digits.length === 12 && digits.startsWith("91") && /^[6-9]/.test(digits.slice(2))) return digits.slice(2);
+  if (digits.length < 8 || digits.length > 15) return null;
+  return `+${digits}`;
 }
 
 export function mapClass(input: string): (typeof ADMISSION_CLASSES)[number] | null {
@@ -168,11 +181,13 @@ export function prepareLead(input: EnquiryInput): PreparedLead | { ok: false; er
   const name = input.name.trim().slice(0, 100);
   if (!name) return { ok: false, error: "Please enter your name." };
 
-  const phone = normalizeMobile(input.phone);
+  const phone = input.internationalPhone ? normalizeInternationalPhone(input.phone) : normalizeMobile(input.phone);
   const email = (input.email ?? "").trim().slice(0, 255);
   if (email && !isEmail(email)) return { ok: false, error: "Please enter a valid email address." };
   if (!phone && !email) return { ok: false, error: "Please enter a mobile number or email address." };
-  if (input.phone.trim() && !phone) return { ok: false, error: "Please enter a 10-digit mobile number." };
+  if (input.phone.trim() && !phone) {
+    return { ok: false, error: input.internationalPhone ? "Please enter a valid phone number." : "Please enter a 10-digit mobile number." };
+  }
 
   const grade = mapClass(input.grade);
   if (!grade) return { ok: false, error: "Please choose a class." };

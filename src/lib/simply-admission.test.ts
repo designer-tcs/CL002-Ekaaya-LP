@@ -151,6 +151,25 @@ describe("prepareLead", () => {
     expect(prepareLead({ name: "Asha", phone: "123", grade: "Grade 1", sourceName: "Quick Enquiry" }).ok).toBe(false);
     expect(prepareLead({ name: "Asha", phone: "9876543210", grade: "Grade 8", sourceName: "Quick Enquiry" }).ok).toBe(false);
   });
+
+  it("keeps the website form on a 10-digit Indian mobile", () => {
+    const website = prepareLead({
+      name: "Asha Patel",
+      phone: "+971 50 123 4567",
+      grade: "Grade 1",
+      sourceName: "Quick Enquiry",
+    });
+    expect(website.ok).toBe(false);
+
+    const google = prepareLead({
+      name: "Asha Patel",
+      phone: "+971 50 123 4567",
+      grade: "Grade 1",
+      sourceName: "Quick Enquiry",
+      internationalPhone: true,
+    });
+    expect(google.ok && google.body["mobileNo"]).toBe("+971501234567");
+  });
 });
 
 describe("postEnquiry", () => {
