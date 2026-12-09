@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useLeadSubmit } from "@/components/ekaaya";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ADMISSION_CLASSES } from "@/lib/simply-admission";
 import logoSrc from "@/assets/logo.png";
 const logo = { url: logoSrc };
@@ -61,6 +60,7 @@ const TEL = "tel:+918866352292";
 const EMAIL = "info@ekaaya.education";
 const WA = "https://wa.me/918866352292?text=" + encodeURIComponent("Hi Ekaaya, I'd like to know about admissions.");
 const MAP = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Ekaaya International School, Sokhdakhurd, 30 mtr. Bill Sokhda Road, near Dadapura crossing, Vadodara");
+const MAP_EMBED = "https://www.google.com/maps?output=embed&q=" + encodeURIComponent("Ekaaya International School, Sokhda, Vadodara");
 
 type Kind = "enquiry" | "visit";
 const input = "w-full rounded-lg border border-input bg-card px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-ring";
@@ -176,7 +176,6 @@ const VOICES = [
 
 export function HomePage({ children }: { children?: ReactNode }) {
   const [voice, setVoice] = useState(0);
-  const [enquireOpen, setEnquireOpen] = useState(false);
   const v = VOICES[voice] ?? VOICES[0]!;
   return (
     <main className="overflow-x-hidden bg-background pb-14 text-foreground sm:pb-0">
@@ -198,7 +197,7 @@ export function HomePage({ children }: { children?: ReactNode }) {
           </nav>
           <div className="flex items-center gap-2">
             <a href={WA} target="_blank" rel="noreferrer" className="hidden rounded-lg border border-brand-green px-4 py-2 text-sm font-semibold text-brand-green sm:block">WhatsApp</a>
-            <button type="button" onClick={() => setEnquireOpen(true)} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Enquire Now</button>
+            <a href="#enquire" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Enquire Now</a>
           </div>
         </div>
       </header>
@@ -355,11 +354,15 @@ export function HomePage({ children }: { children?: ReactNode }) {
               </div>
             </div>
           </div>
-          <div className="rounded-3xl bg-background p-6 text-foreground md:p-8">
-            <span className="inline-block rounded-md bg-primary px-3 py-1 font-serif text-sm text-primary-foreground">Built Today. For What Comes Next.</span>
-            <h3 className="mt-3 text-2xl font-semibold">Book a Campus Visit</h3>
-            <p className="mb-4 text-sm text-muted-foreground">Walk the campus, meet our educators and ask anything.</p>
-            <LeadForm kind="visit" cta="Book My Visit" wide section="Campus Visit" />
+          <div className="overflow-hidden rounded-3xl bg-background">
+            <iframe
+              title="Ekaaya International School on Google Maps"
+              src={MAP_EMBED}
+              className="block h-80 w-full border-0 md:h-[28rem]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
           </div>
         </div>
         <p className="mx-auto mt-12 max-w-6xl px-5 text-xs text-background/50">© Ekaaya International School, Vadodara</p>
@@ -369,21 +372,9 @@ export function HomePage({ children }: { children?: ReactNode }) {
       <div className={`fixed inset-x-0 bottom-0 z-40 grid border-t border-border bg-background text-sm font-semibold sm:hidden ${children ? "grid-cols-3" : "grid-cols-2"}`}>
         <a href={TEL} className="py-3.5 text-center">Call</a>
         {children ? <div aria-hidden /> : null}
-        <button type="button" onClick={() => setEnquireOpen(true)} className="bg-primary py-3.5 text-center text-primary-foreground">Enquire</button>
+        <a href="#enquire" className="bg-primary py-3.5 text-center text-primary-foreground">Enquire</a>
       </div>
 
-      <Dialog open={enquireOpen} onOpenChange={setEnquireOpen}>
-        <DialogContent className="max-h-[min(90vh,40rem)] overflow-y-auto rounded-2xl border-border bg-card p-6 shadow-xl sm:max-w-md">
-          <DialogHeader className="space-y-1 pr-6 text-left">
-            <p className="font-script text-2xl text-brand-green">Start the conversation</p>
-            <DialogTitle className="font-serif text-xl font-semibold">Enquire or book a campus tour</DialogTitle>
-            <DialogDescription className="sr-only">
-              Parent name, mobile number, and the class you are enquiring for.
-            </DialogDescription>
-          </DialogHeader>
-          <LeadForm kind="enquiry" cta="Request a Callback" section="Enquire Now" />
-        </DialogContent>
-      </Dialog>
       {children}
     </main>
   );
