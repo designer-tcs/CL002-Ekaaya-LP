@@ -19,6 +19,7 @@ export const ADMISSION_CLASSES = [
   "Grade 2",
   "Grade 3",
   "Grade 4",
+  "Grade 5",
 ] as const;
 
 export const EARLY_YEARS_CLASSES = [
@@ -43,6 +44,7 @@ const CLASS_ALIASES: Record<string, (typeof ADMISSION_CLASSES)[number]> = {
   "grade 2": "Grade 2",
   "grade 3": "Grade 3",
   "grade 4": "Grade 4",
+  "grade 5": "Grade 5",
 };
 
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"] as const;

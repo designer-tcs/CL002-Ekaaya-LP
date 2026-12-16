@@ -14,7 +14,7 @@ export const Route = createFileRoute("/admissions/tour")({
           "Walk the open campus and meet our founding educators. Pick a date and slot for your Ekaaya campus tour on Sokhdakhurd, 30 mtr. Bill Sokhda Road, near Dadapura crossing, Vadodara. Chat with admissions or book a visit.",
       },
       { property: "og:title", content: "Book a Campus Tour | Ekaaya International School" },
-      { property: "og:description", content: "Pick a date and slot to walk the campus and meet our founding educators. Pre-K to Grade 4." },
+      { property: "og:description", content: "Pick a date and slot to walk the campus and meet our founding educators. Pre-K to Grade 5." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

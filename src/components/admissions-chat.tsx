@@ -358,7 +358,7 @@ export function AdmissionsChat({
           <header className="flex items-center gap-3 bg-primary px-4 py-3 text-primary-foreground">
             <div className="min-w-0 flex-1">
               <p className="truncate font-serif text-sm font-semibold leading-tight">Ekaaya International School</p>
-              <p className="text-xs text-primary-foreground/80">Admissions Open | Pre-K to Grade 4</p>
+              <p className="text-xs text-primary-foreground/80">Admissions Open | Pre-K to Grade 5</p>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full p-1.5 hover:bg-primary-foreground/10">
               <X className="h-5 w-5" />

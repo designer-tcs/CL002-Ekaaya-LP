@@ -83,7 +83,7 @@ export const STEPS: Record<StepId, Step> = {
     text: [
       "Welcome to Ekaaya International School!",
       "A school where academic excellence meets meaningful experiences, preparing children to become competent, compassionate and conscious individuals.",
-      "Admissions Open | Pre-K to Grade 4",
+      "Admissions Open | Pre-K to Grade 5",
     ].join("\n\n"),
     optionsTitle: MORE_TITLE,
     choices: WELCOME_CHOICES,

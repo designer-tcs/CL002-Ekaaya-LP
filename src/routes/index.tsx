@@ -40,14 +40,14 @@ const voiceSports = { url: voiceSportsSrc };
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Ekaaya International School Vadodara | Admissions Open Pre-K to Grade 4" },
+      { title: "Ekaaya International School Vadodara | Admissions Open Pre-K to Grade 5" },
       {
         name: "description",
         content:
-          "Let them be. Let them become. Admissions open at Ekaaya International School, Sokhdakhurd, 30 mtr. Bill Sokhda Road, near Dadapura crossing, Vadodara for Pre-K to Grade 4. Book a campus visit.",
+          "Let them be. Let them become. Admissions open at Ekaaya International School, Sokhdakhurd, 30 mtr. Bill Sokhda Road, near Dadapura crossing, Vadodara for Pre-K to Grade 5. Book a campus visit.",
       },
       { property: "og:title", content: "Ekaaya International School | Admissions Open" },
-      { property: "og:description", content: "A place to become: competent, compassionate, conscious. Pre-K to Grade 4, Vadodara." },
+      { property: "og:description", content: "A place to become: competent, compassionate, conscious. Pre-K to Grade 5, Vadodara." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -182,7 +182,7 @@ export function HomePage({ children }: { children?: ReactNode }) {
       {/* 1. Top bar + header */}
       <div className="hidden bg-foreground text-xs text-background sm:block">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-2">
-          <span>Admissions Now Open · Pre-K to Grade 4 · Vadodara</span>
+          <span>Admissions Now Open · Pre-K to Grade 5 · Vadodara</span>
           <div className="flex gap-5">
             <a href={TEL} className="hover:underline">{PHONE}</a>
             <a href={`mailto:${EMAIL}`} className="hover:underline">{EMAIL}</a>
@@ -208,7 +208,7 @@ export function HomePage({ children }: { children?: ReactNode }) {
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-[1.2fr_1fr] md:py-20">
           <div>
-            <span className="inline-block rounded-md bg-primary px-3 py-1 font-serif text-sm text-primary-foreground">Admissions Now Open · Pre-K to Grade 4</span>
+            <span className="inline-block rounded-md bg-primary px-3 py-1 font-serif text-sm text-primary-foreground">Admissions Now Open · Pre-K to Grade 5</span>
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-brand-green">A living learning ecosystem</p>
             <p className="mt-2 font-script text-3xl text-foreground/80">Let Them Be.</p>
             <h1 className="text-5xl font-bold leading-[1.05] text-brand-brown md:text-7xl">Let Them<br />Become.</h1>

@@ -20,10 +20,11 @@ describe("mapClass", () => {
     expect(mapClass("Jr.KG")).toBe("Junior KG");
     expect(mapClass("Sr.KG")).toBe("Senior KG");
     expect(mapClass("Grade 4")).toBe("Grade 4");
+    expect(mapClass("Grade 5")).toBe("Grade 5");
   });
 
   it("rejects classes the CRM does not have", () => {
-    expect(mapClass("Grade 5")).toBeNull();
+    expect(mapClass("Grade 6")).toBeNull();
     expect(mapClass("KG")).toBeNull();
   });
 });

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/tour")({
       { title: "Book a Campus Tour | Ekaaya International School Vadodara" },
       { name: "description", content: "Walk the open campus and meet our founding educators. Pick a date and slot for your Ekaaya campus tour on Sokhdakhurd, 30 mtr. Bill Sokhda Road, near Dadapura crossing, Vadodara." },
       { property: "og:title", content: "Book a Campus Tour | Ekaaya International School" },
-      { property: "og:description", content: "Pick a date and slot to walk the campus and meet our founding educators. Pre-K to Grade 4." },
+      { property: "og:description", content: "Pick a date and slot to walk the campus and meet our founding educators. Pre-K to Grade 5." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
